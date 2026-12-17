@@ -1,0 +1,140 @@
+{
+  "versija": 1,
+  "meta": {
+    "vaNr": "VA-006",
+    "tipas": "Tarpinė",
+    "mpTipas": "Mokėjimo prašymas",
+    "nuo": "2025-09-27",
+    "iki": "2026-05-31",
+    "data": "2026-10-23",
+    "rengejas": "Lina Kružinauskienė",
+    "pareigos": "Pirmininkė"
+  },
+  "veiksmai": {
+    "1.1.1": {
+      "pries": 1,
+      "per": 0,
+      "dal": 0,
+      "val": "",
+      "dekl": "",
+      "kom": ""
+    },
+    "1.1.2": {
+      "pries": 2,
+      "per": 5,
+      "dal": 0,
+      "val": "",
+      "dekl": "",
+      "kom": ""
+    },
+    "1.1.3": {
+      "pries": 1,
+      "per": 5,
+      "dal": 0,
+      "val": "",
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.1": {
+      "pries": 0,
+      "per": 1,
+      "dal": 10,
+      "val": 2,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.2": {
+      "pries": 4,
+      "per": 6,
+      "dal": 90,
+      "val": 1.5,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.3": {
+      "pries": 0,
+      "per": 23,
+      "dal": 230,
+      "val": 1,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.4": {
+      "pries": 0,
+      "per": 0,
+      "dal": 0,
+      "val": 2,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.5": {
+      "pries": 0,
+      "per": 0,
+      "dal": 0,
+      "val": 1,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.6": {
+      "pries": 4,
+      "per": 5,
+      "dal": 50,
+      "val": 2,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.7": {
+      "pries": 1,
+      "per": 6,
+      "dal": 120,
+      "val": 2,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.8": {
+      "pries": 0,
+      "per": 0,
+      "dal": 0,
+      "val": 1.5,
+      "dekl": "",
+      "kom": ""
+    },
+    "1.2.9": {
+      "pries": 39,
+      "per": 117,
+      "dal": 0,
+      "val": "",
+      "dekl": "",
+      "kom": ""
+    }
+  },
+  "kitos": [
+    {
+      "pav": "Kita deklaruota eilutė (1.N) – patikslinti pagal DMS",
+      "suma": 1366.95
+    }
+  ],
+  "rod": {
+    "unik12_pries": 0,
+    "unik12_per": 39,
+    "pn_pries": 0,
+    "pn_per": 71,
+    "ps": 0,
+    "konsult": 0,
+    "perdavimai": 0
+  },
+  "fin": {
+    "biudzetas": 122068.98,
+    "anksciau": 18956.43,
+    "avansas": 159.72
+  },
+  "txt": {
+    "rezultatai": "",
+    "problemos": "",
+    "hpDarnus": "Projekto veiklos vykdomos racionaliai naudojant išteklius, nedarant reikšmingos žalos aplinkai; humanitariniame punkte skatinamas daiktų pakartotinis naudojimas (techninės pagalbos priemonės, drabužiai, avalynė perduodami kitiems naudotojams).",
+    "hpLygios": "Veiklose sudarytos vienodos galimybės dalyvauti visiems, nepaisant lyties, amžiaus, negalios, tautybės, kalbos, religijos ar kitų požymių; patalpos pritaikytos asmenims su negalia, informacija teikiama aiškiai ir suprantamai, prireikus – gyventojų namuose.",
+    "hpInov": "Užsiėmimuose taikomi inovatyvūs ir kūrybiški darbo būdai: skaitmeninio raštingumo mokymai, naujų technologijų (įskaitant dirbtinį intelektą) taikymas, interaktyvūs intelektiniai užsiėmimai.",
+    "matomumas": "Projekto aprašymas paskelbtas Sąjungos interneto svetainėje 2025-09-30 (www.vilkaviskiobendruomeniusajunga.lt), projektas paviešintas socialiniuose tinkluose, patalpose iškabintas A3 plakatas su ES emblema ir teiginiu „Bendrai finansuoja Europos Sąjunga“. Kvietimuose ir dalyvių sąrašuose naudojama ES emblema."
+  },
+  "istorija": []
+}

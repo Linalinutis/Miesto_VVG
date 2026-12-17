@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekto 11-295-K-0007 ataskaitų rengimas – CPVA</title>
+<style>
+:root{
+  --ink:#1c2430; --muted:#5d6878; --line:#d9dee6; --bg:#f4f1ea; --paper:#fffdf8;
+  --eu:#123a8a; --eu2:#ffcc00; --ok:#2f7d4f; --warn:#b26a00; --bad:#b3261e; --accent:#123a8a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
+header.top{background:var(--eu);color:#fff;padding:18px 28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.flag{width:54px;height:36px;background:var(--eu);border:1px solid #ffffff55;position:relative;flex:none}
+.flag i{position:absolute;width:5px;height:5px;background:var(--eu2);border-radius:50%}
+header.top h1{font-size:19px;margin:0;font-weight:600}
+header.top p{margin:2px 0 0;opacity:.85;font-size:13px}
+header.top .sp{flex:1}
+nav.tabs{display:flex;gap:4px;padding:0 28px;background:#0d2c6b;flex-wrap:wrap}
+nav.tabs button{background:none;border:0;color:#c9d6f2;padding:12px 16px;font:inherit;cursor:pointer;border-bottom:3px solid transparent}
+nav.tabs button.on{color:#fff;border-bottom-color:var(--eu2)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.card h2{font-size:16px;margin:0 0 4px;color:var(--eu)}
+.card .hint{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px}
+label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;padding:7px 9px;border:1px solid #c5ccd6;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #123a8a33;border-color:var(--eu)}
+input[readonly]{background:#f2f4f7;color:var(--muted)}
+textarea{min-height:76px;resize:vertical}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top;font-size:13.5px}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#f7f8fa}
+td.n,th.n{text-align:right;white-space:nowrap}
+.ftable input{padding:5px 6px;min-width:62px}
+.ftable td:first-child{white-space:nowrap;font-weight:600;color:var(--eu)}
+.ftable td:nth-child(2){min-width:210px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#fff;border:1px solid #c5ccd6;color:var(--ink);padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--eu)}
+.btn.pri{background:var(--eu);border-color:var(--eu);color:#fff}
+.btn.y{background:var(--eu2);border-color:#e0b400;color:#1c2430}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-weight:600;color:var(--eu);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.bar{height:8px;background:#e8ebf0;border-radius:4px;position:relative;overflow:hidden;min-width:110px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--eu);border-radius:4px}
+.bar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1c2430aa}
+.st{font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.st.ok{background:#e3f3e9;color:var(--ok)}.st.w{background:#fdf0dc;color:var(--warn)}.st.b{background:#fbe5e3;color:var(--bad)}.st.d{background:#e8ebf0;color:var(--muted)}
+.notice{background:#fff8e1;border:1px solid #f0d78a;border-radius:8px;padding:10px 14px;font-size:13.5px;margin-bottom:14px}
+.extra-row{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-bottom:6px}
+/* Ataskaitos dokumentas */
+.doc{background:var(--paper);max-width:860px;margin:0 auto;padding:46px 56px;border:1px solid var(--line);box-shadow:0 2px 14px #0000000f;font-family:"Times New Roman",Georgia,serif;font-size:12pt;color:#000}
+.doc h1{font-size:15pt;text-align:center;margin:6px 0 2px}
+.doc h2{font-size:12.5pt;margin:20px 0 8px;text-transform:uppercase;border-bottom:1px solid #000;padding-bottom:2px}
+.doc h3{font-size:12pt;margin:14px 0 6px}
+.doc p{margin:4px 0}
+.doc table{margin:6px 0 10px}
+.doc th,.doc td{border:1px solid #444;padding:4px 6px;font-size:10.5pt;font-family:inherit;color:#000;background:none}
+.doc th{background:#eef0f4;font-weight:bold}
+.doc .eu{display:flex;align-items:center;gap:10px;font-family:Arial,sans-serif;font-size:9.5pt;margin-bottom:16px}
+.doc .eu .flag{width:42px;height:28px}
+.doc .center{text-align:center}
+.doc .sig td{border:0;padding:10px 6px}
+.doc .chk{font-family:Arial,sans-serif}
+@media print{
+  body{background:#fff}
+  header.top,nav.tabs,.noprint{display:none!important}
+  main{padding:0;max-width:none}
+  section.tab{display:none!important}
+  section.tab.print{display:block!important}
+  .doc{border:0;box-shadow:none;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="flag" id="flag"></div>
+  <div>
+    <h1>„Užimtumo galimybės ir pagalba socialiai pažeidžiamiems asmenims Vilkaviškio mieste“</h1>
+    <p>Projektas Nr. 11-295-K-0007 · Vilkaviškio rajono kaimo bendruomenių sąjunga · Ataskaitų rengimas Centrinei projektų valdymo agentūrai</p>
+  </div>
+  <div class="sp"></div>
+  <div class="btns noprint">
+    <button class="btn y" onclick="naujasLaikotarpis()">Naujas ataskaitinis laikotarpis</button>
+  </div>
+</header>
+<nav class="tabs noprint">
+  <button data-t="pildymas" class="on">1. Duomenų pildymas</button>
+  <button data-t="suvestine">2. Įgyvendinimo suvestinė</button>
+  <button data-t="ataskaita">3. Veiklos ataskaita (CPVA)</button>
+  <button data-t="duomenys">4. Duomenų išsaugojimas</button>
+</nav>
+<main>
+
+<!-- ============ 1. PILDYMAS ============ -->
+<section class="tab on" id="pildymas">
+  <div class="notice noprint" id="busenaInfo"></div>
+
+  <div class="card">
+    <h2>Bendra informacija</h2>
+    <p class="hint">Kaip CPVA veiklos ataskaitos skiltyje „Bendra informacija“.</p>
+    <div class="grid">
+      <div><label>Veiklos ataskaitos Nr.</label><input data-m="vaNr"></div>
+      <div><label>Veiklos ataskaitos tipas</label><select data-m="tipas"><option>Tarpinė</option><option>Galutinė</option></select></div>
+      <div><label>Mokėjimo prašymo tipas</label><select data-m="mpTipas"><option>Mokėjimo prašymas</option><option>Avanso mokėjimo prašymas</option><option>Be mokėjimo prašymo</option></select></div>
+      <div><label>Ataskaitinio laikotarpio pradžia</label><input type="date" data-m="nuo"></div>
+      <div><label>Ataskaitinio laikotarpio pabaiga</label><input type="date" data-m="iki"></div>
+      <div><label>Ataskaitos data</label><input type="date" data-m="data"></div>
+      <div><label>Rengėjas</label><input data-m="rengejas"></div>
+      <div><label>Pareigos</label><input data-m="pareigos"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Veiklos ir mokėjimo prašymas per ataskaitinį laikotarpį</h2>
+    <p class="hint">Pildykite tik <b>šio laikotarpio</b> skaičius. Stulpelis „Iki laikotarpio“ – sukaupta iš ankstesnių ataskaitų (užsipildo automatiškai pradėjus naują laikotarpį). Suma skaičiuojama pagal sutarties 13.4.3 p. įkainius; „Deklaruojama“ galite sumažinti, jei deklaruojate mažiau nei leidžia sąrašai.</p>
+    <div style="overflow-x:auto">
+    <table class="ftable" id="veiklTbl">
+      <thead><tr>
+        <th>Nr.</th><th>Veiksmas / IFĮ</th><th class="n">Siektina</th><th class="n">Iki laikotarpio</th>
+        <th class="n">Per laikotarpį<br><span style="font-weight:400">renginiai / mėn. / val.</span></th>
+        <th class="n">Dalyvavimai</th><th class="n">Val. / renginį</th>
+        <th class="n">Maks. suma, €</th><th class="n">Deklaruojama, €</th><th>Papildomas komentaras</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+    <h3 style="font-size:14px;margin:16px 0 6px">Kitos deklaruojamos eilutės</h3>
+    <div id="kitos"></div>
+    <button class="btn" onclick="pridetiKita()">+ Pridėti eilutę</button>
+  </div>
+
+  <div class="card">
+    <h2>Dalyviai ir stebėsenos rodikliai</h2>
+    <p class="hint">Unikalūs asmenys skaičiuojami ne iš dalyvavimų, o pagal sąrašuose pasikartojančias pavardes. Rodiklis P.N.2.4723 – visi BIVP veiklų dalyviai, įskaitant punktų lankytojus.</p>
+    <div class="grid">
+      <div><label>1.2 Užimtumo veiklų unikalūs dalyviai – iki laikotarpio</label><input type="number" data-r="unik12_pries" min="0"></div>
+      <div><label>1.2 nauji unikalūs dalyviai per laikotarpį</label><input type="number" data-r="unik12_per" min="0"></div>
+      <div><label>P.N.2.4723 BIVP veiklų dalyviai – iki laikotarpio</label><input type="number" data-r="pn_pries" min="0"></div>
+      <div><label>P.N.2.4723 nauji dalyviai per laikotarpį</label><input type="number" data-r="pn_per" min="0"></div>
+      <div><label>P.S.2.1513 BIVP projektai, įgyvendinti NVO (0 / 1)</label><input type="number" data-r="ps" min="0" max="1"></div>
+      <div><label>Punktų konsultacijos per laikotarpį (žurnalas)</label><input type="number" data-r="konsult" min="0"></div>
+      <div><label>Humanitarinės pagalbos perdavimai per laikotarpį</label><input type="number" data-r="perdavimai" min="0"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Finansai</h2>
+    <div class="grid">
+      <div><label>Projekto tinkamos finansuoti išlaidos, €</label><input type="number" step="0.01" data-f="biudzetas"></div>
+      <div><label>Anksčiau deklaruota (ankstesni MP), €</label><input type="number" step="0.01" data-f="anksciau"></div>
+      <div><label>Prašoma įskaityti avanso suma, €</label><input type="number" step="0.01" data-f="avansas"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Aprašomosios dalys</h2>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div><label>Pasiekti rezultatai ir pokyčiai per laikotarpį (laisvas tekstas)</label><textarea data-t="rezultatai"></textarea></div>
+      <div><label>Problemos, nukrypimai nuo plano ir jų sprendimo būdai</label><textarea data-t="problemos"></textarea></div>
+      <div><label>Horizontalieji principai – darnus vystymasis</label><textarea data-t="hpDarnus"></textarea></div>
+      <div><label>Horizontalieji principai – lygios galimybės ir nediskriminavimas</label><textarea data-t="hpLygios"></textarea></div>
+      <div><label>Horizontalieji principai – inovatyvumas (kūrybingumas)</label><textarea data-t="hpInov"></textarea></div>
+      <div><label>Matomumas ir informavimas (svetainė, socialiniai tinklai, plakatas)</label><textarea data-t="matomumas"></textarea></div>
+    </div>
+  </div>
+  <div class="btns noprint">
+    <button class="btn pri" onclick="eiti('ataskaita')">Generuoti ataskaitą →</button>
+    <button class="btn" onclick="eiti('suvestine')">Peržiūrėti suvestinę</button>
+  </div>
+</section>
+
+<!-- ============ 2. SUVESTINĖ ============ -->
+<section class="tab" id="suvestine">
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <h2>Veiksmų įgyvendinimas: pasiekta vs. laiko progresas</h2>
+    <p class="hint">Mėlyna juosta – pasiekta siektinos reikšmės dalis; juoda žymė – kiek projekto laiko jau praėjo. Atsilieka, jei pasiekta daugiau nei 10 p. p. mažiau nei praėjęs laikas.</p>
+    <div style="overflow-x:auto"><table id="progTbl"></table></div>
+  </div>
+  <div class="card">
+    <h2>Rizikos ir rekomendacijos</h2>
+    <ul id="rizikos" style="margin:0;padding-left:18px"></ul>
+  </div>
+  <div class="btns noprint"><button class="btn" onclick="spausdinti('suvestine')">Spausdinti / PDF</button></div>
+</section>
+
+<!-- ============ 3. ATASKAITA ============ -->
+<section class="tab" id="ataskaita">
+  <div class="btns noprint" style="justify-content:center;margin-bottom:14px">
+    <button class="btn pri" onclick="spausdinti('ataskaita')">Spausdinti / išsaugoti PDF</button>
+    <button class="btn" onclick="atsisiustiWord()">Atsisiųsti Word (.doc)</button>
+    <button class="btn" onclick="kopijuoti()">Kopijuoti tekstą</button>
+  </div>
+  <div class="doc" id="doc"></div>
+</section>
+
+<!-- ============ 4. DUOMENYS ============ -->
+<section class="tab" id="duomenys">
+  <div class="card">
+    <h2>Kaip naudotis tęstinai</h2>
+    <ol style="margin:0;padding-left:20px">
+      <li>Užpildykite 1 skiltį ir sugeneruokite ataskaitą (3 skiltis).</li>
+      <li>Atsisiųskite duomenų failą (JSON) – tai šio laikotarpio „momentinė kopija“. Įkelkite jį į GitHub saugyklos aplanką <code>duomenys/ataskaitos/</code>.</li>
+      <li>Kitą kartą spauskite <b>„Naujas ataskaitinis laikotarpis“</b>: sukaupti skaičiai persikels į „Iki laikotarpio“, ataskaitos numeris padidės, laikotarpio laukai išsivalys.</li>
+      <li>Duomenys taip pat automatiškai saugomi šioje naršyklėje, bet patikimiausia – JSON failas.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Veiksmai</h2>
+    <div class="btns">
+      <button class="btn pri" onclick="atsisiustiJson()">Atsisiųsti duomenis (JSON)</button>
+      <label class="btn" style="margin:0;color:var(--ink);font-size:15px">Įkelti JSON failą<input type="file" accept=".json" style="display:none" onchange="ikeltiJson(this)"></label>
+      <button class="btn" onclick="ikeltiIsSaugyklos()">Įkelti paskutinę būseną iš saugyklos</button>
+      <button class="btn" onclick="ikeltiPavyzdi()">Įkelti VA-006 pavyzdį</button>
+      <button class="btn" onclick="if(confirm('Išvalyti visus laukus ir grįžti prie pradinės būsenos?'))atstatyti()">Atstatyti pradinę būseną</button>
+    </div>
+    <p class="hint" id="dInfo" style="margin-top:12px"></p>
+  </div>
+  <div class="card">
+    <h2>Fiksuoti sutarties duomenys</h2>
+    <p class="hint">Iš projekto sutarties (2025-10-17 redakcija) ir įsakymo Nr. 1V-592. Keičiami tik pasirašius sutarties pakeitimą (redaguokite <code>PROJEKTAS</code> šio failo pradžioje).</p>
+    <div id="sutartis"></div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ===== FIKSUOTI SUTARTIES DUOMENYS ===== */
+const PROJEKTAS = {
+  kodas:"11-295-K-0007",
+  pavadinimas:"Užimtumo galimybės ir pagalba socialiai pažeidžiamiems asmenims Vilkaviškio mieste",
+  vykdytojas:"Vilkaviškio rajono kaimo bendruomenių sąjunga", vykdytojoKodas:"185674382",
+  adresas:"J. Basanavičiaus a. 7, LT-70101 Vilkaviškis",
+  institucija:"VšĮ Centrinė projektų valdymo agentūra",
+  priemone:"01-004-08-04-01 „Didinti visuomenės įsitraukimą į vietos problemų sprendimą“",
+  poveikle:"01-004-08-04-01-02-03",
+  veikla:"BIVP metodo taikymas: parama vietos plėtros strategijų įgyvendinimui Vidurio ir vakarų Lietuvos regione (ESF+)",
+  regionas:"Vidurio ir vakarų Lietuvos regionas",
+  pradzia:"2025-12-01", pabaiga:"2028-09-30",
+  finansavimas:{viso:122068.98, es:103758.63, vb:18310.35},
+  poveikles:[
+    {id:"1.1", pav:"Humanitarinio – informacinio punkto įkūrimas", vnt:"m²", tiksl:153.19},
+    {id:"1.2", pav:"Užimtumo, lavinimo ir bendravimo veiklos", vnt:"žmonės", tiksl:65}
+  ],
+  veiksmai:[
+    {id:"1.1.1",pav:"Patalpų remontas",vnt:"vnt.",tiksl:1,kodas:"IFS-001",tipas:"fiks",ikainis:18956.43,pr:"2025-09-17",pb:"2026-03-30"},
+    {id:"1.1.2",pav:"Humanitarinio punkto konsultantas",vnt:"mėn.",tiksl:32,kodas:"IFĮ-001",tipas:"men",ikainis:577.82,pr:"2025-11-01"},
+    {id:"1.1.3",pav:"Informacinio-konsultacinio punkto konsultantas",vnt:"mėn.",tiksl:32,kodas:"IFĮ-002",tipas:"men",ikainis:577.82,pr:"2025-12-01"},
+    {id:"1.2.1",pav:"Skaitmeniniai mokymai",vnt:"vnt.",tiksl:18,kodas:"IFĮ-003",tipas:"asmval",ikainis:19.54,val:2,planDal:180,planVal:36},
+    {id:"1.2.2",pav:"Kūrybiniai užsiėmimai",vnt:"vnt.",tiksl:16,kodas:"IFĮ-004",tipas:"asmval",ikainis:17.78,val:1.5,planDal:240,planVal:24},
+    {id:"1.2.3",pav:"Sveikatinimo veiklos",vnt:"vnt.",tiksl:64,kodas:"IFĮ-005",tipas:"asmval",ikainis:27.50,val:1,planDal:640,planVal:64},
+    {id:"1.2.4",pav:"Maisto ir gėrimų gamybos dirbtuvės",vnt:"vnt.",tiksl:16,kodas:"IFĮ-006",tipas:"asmval",ikainis:22.50,val:2,planDal:160,planVal:32},
+    {id:"1.2.5",pav:"Mokymai „Sodininkystės pagrindai“",vnt:"vnt.",tiksl:4,kodas:"IFĮ-007",tipas:"asmval",ikainis:5.00,val:1,planDal:40,planVal:4},
+    {id:"1.2.6",pav:"Intelektiniai užsiėmimai",vnt:"vnt.",tiksl:52,kodas:"IFĮ-008",tipas:"asmval",ikainis:11.16,val:2,planDal:520,planVal:104},
+    {id:"1.2.7",pav:"Socialinių renginių organizavimas",vnt:"vnt.",tiksl:36,kodas:"IFĮ-009",tipas:"asmval",ikainis:8.67,val:2,planDal:720,planVal:60},
+    {id:"1.2.8",pav:"Kosmetikos gamybos užsiėmimai",vnt:"vnt.",tiksl:20,kodas:"IFĮ-010",tipas:"asmval",ikainis:10.00,val:1.5,planDal:200,planVal:30},
+    {id:"1.2.9",pav:"Veiklų koordinavimas",vnt:"val.",tiksl:621.58,kodas:"IFĮ-011",tipas:"val",ikainis:12.28}
+  ],
+  rodikliai:[
+    {kodas:"P.S.2.1513",pav:"Bendruomenės inicijuotos vietos plėtros projektai, kuriuos įgyvendino nevyriausybinės organizacijos ir (arba) kurie įgyvendinti kartu su partneriu",tiksl:1,lauk:"ps"},
+    {kodas:"P.N.2.4723",pav:"BIVP projektų veiklų dalyviai (įskaitant visas tikslines grupes)",tiksl:70,lauk:"pn"}
+  ]
+};
+
+const HP_TEKSTAI = {
+  hpDarnus:"Projekto veiklos vykdomos racionaliai naudojant išteklius, nedarant reikšmingos žalos aplinkai; humanitariniame punkte skatinamas daiktų pakartotinis naudojimas (techninės pagalbos priemonės, drabužiai, avalynė perduodami kitiems naudotojams).",
+  hpLygios:"Veiklose sudarytos vienodos galimybės dalyvauti visiems, nepaisant lyties, amžiaus, negalios, tautybės, kalbos, religijos ar kitų požymių; patalpos pritaikytos asmenims su negalia, informacija teikiama aiškiai ir suprantamai, prireikus – gyventojų namuose.",
+  hpInov:"Užsiėmimuose taikomi inovatyvūs ir kūrybiški darbo būdai: skaitmeninio raštingumo mokymai, naujų technologijų (įskaitant dirbtinį intelektą) taikymas, interaktyvūs intelektiniai užsiėmimai.",
+  matomumas:"Projekto aprašymas paskelbtas Sąjungos interneto svetainėje 2025-09-30 (www.vilkaviskiobendruomeniusajunga.lt), projektas paviešintas socialiniuose tinkluose, patalpose iškabintas A3 plakatas su ES emblema ir teiginiu „Bendrai finansuoja Europos Sąjunga“. Kvietimuose ir dalyvių sąrašuose naudojama ES emblema."
+};
+
+/* Būsena po VA-006 (iki 2026-05-31) – pradinis taškas kitam laikotarpiui */
+function pradineBusena(){
+  const pries={"1.1.1":1,"1.1.2":7,"1.1.3":6,"1.2.1":1,"1.2.2":10,"1.2.3":23,"1.2.4":0,"1.2.5":0,"1.2.6":9,"1.2.7":7,"1.2.8":0,"1.2.9":156};
+  const v={}; PROJEKTAS.veiksmai.forEach(a=>v[a.id]={pries:pries[a.id]||0,per:0,dal:0,val:a.val||"",dekl:"",kom:""});
+  return {
+    versija:1,
+    meta:{vaNr:"VA-007",tipas:"Tarpinė",mpTipas:"Mokėjimo prašymas",nuo:"2026-06-01",iki:"",data:"",rengejas:"Lina Kružinauskienė",pareigos:"Pirmininkė"},
+    veiksmai:v, kitos:[],
+    rod:{unik12_pries:39,unik12_per:0,pn_pries:71,pn_per:0,ps:0,konsult:0,perdavimai:0},
+    fin:{biudzetas:PROJEKTAS.finansavimas.viso,anksciau:39851.24,avansas:0},
+    txt:Object.assign({rezultatai:"",problemos:""},HP_TEKSTAI),
+    istorija:[{vaNr:"VA-006",nuo:"2025-09-27",iki:"2026-05-31",suma:20894.81}]
+  };
+}
+
+function pavyzdysVA006(){
+  const s=pradineBusena();
+  s.meta=Object.assign(s.meta,{vaNr:"VA-006",nuo:"2025-09-27",iki:"2026-05-31",data:"2026-10-23"});
+  const p={"1.1.1":[1,0],"1.1.2":[2,5],"1.1.3":[1,5],"1.2.1":[0,1,10,2],"1.2.2":[4,6,90,1.5],"1.2.3":[0,23,230,1],"1.2.6":[4,5,50,2],"1.2.7":[1,6,120,2],"1.2.9":[39,117]};
+  PROJEKTAS.veiksmai.forEach(a=>{const x=p[a.id]||[0,0];const r=s.veiksmai[a.id];r.pries=x[0];r.per=x[1];if(x[2]!=null){r.dal=x[2];r.val=x[3];}});
+  s.kitos=[{pav:"Kita deklaruota eilutė (1.N) – patikslinti pagal DMS",suma:1366.95}];
+  s.rod={unik12_pries:0,unik12_per:39,pn_pries:0,pn_per:71,ps:0,konsult:0,perdavimai:0};
+  s.fin.anksciau=18956.43; s.fin.avansas=159.72;
+  s.istorija=[];
+  return s;
+}
+
+/* ===== BŪSENA ===== */
+const KEY="miestoVVG_11-295-K-0007";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.veiksmai) S=pradineBusena();
+function saugoti(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ===== PAGALBINĖS ===== */
+const eur=x=>(Math.round((+x||0)*100)/100).toLocaleString("lt-LT",{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=x=>{const v=+x||0;return Number.isInteger(v)?v.toLocaleString("lt-LT"):v.toLocaleString("lt-LT",{maximumFractionDigits:2})};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const d=s=>s?new Date(s+"T00:00:00"):null;
+const fmtD=s=>s||"____-__-__";
+
+function maxSuma(a,r){
+  const per=+r.per||0;
+  if(a.tipas==="asmval") return (+r.dal||0)*(+r.val||0)*a.ikainis;
+  return per*a.ikainis;
+}
+function deklSuma(a,r){const m=maxSuma(a,r);return (r.dekl===""||r.dekl==null)?m:Math.min(+r.dekl||0,m)}
+function sukaupta(a,r){return (+r.pries||0)+(+r.per||0)}
+
+function skaiciuoti(){
+  const eil=PROJEKTAS.veiksmai.map(a=>{const r=S.veiksmai[a.id];return {a,r,max:maxSuma(a,r),dekl:deklSuma(a,r),viso:sukaupta(a,r)}});
+  const kitos=(S.kitos||[]).reduce((t,k)=>t+(+k.suma||0),0);
+  const mp=eil.reduce((t,e)=>t+e.dekl,0)+kitos;
+  const mpMax=eil.reduce((t,e)=>t+e.max,0)+kitos;
+  const pr=d(PROJEKTAS.pradzia),pb=d(PROJEKTAS.pabaiga),ik=d(S.meta.iki)||new Date();
+  const laikas=Math.max(0,Math.min(1,(ik-pr)/(pb-pr)));
+  const renginiai=eil.filter(e=>e.a.tipas==="asmval");
+  const rengViso=renginiai.reduce((t,e)=>t+e.viso,0), rengTiksl=renginiai.reduce((t,e)=>t+e.a.tiksl,0);
+  const rengPer=renginiai.reduce((t,e)=>t+(+e.r.per||0),0), dalPer=renginiai.reduce((t,e)=>t+(+e.r.dal||0),0);
+  const unik12=(+S.rod.unik12_pries||0)+(+S.rod.unik12_per||0), pn=(+S.rod.pn_pries||0)+(+S.rod.pn_per||0);
+  const deklViso=(+S.fin.anksciau||0)+mp;
+  const likoMen=Math.max(0,(pb-ik)/(1000*60*60*24*30.44));
+  return {eil,kitos,mp,mpMax,laikas,rengViso,rengTiksl,rengPer,dalPer,unik12,pn,deklViso,likoMen};
+}
+
+/* ===== FORMA ===== */
+function piestiForma(){
+  document.querySelectorAll("[data-m]").forEach(el=>{el.value=S.meta[el.dataset.m]??"";el.oninput=()=>{S.meta[el.dataset.m]=el.value;atnaujinti()}});
+  document.querySelectorAll("[data-r]").forEach(el=>{el.value=S.rod[el.dataset.r]??0;el.oninput=()=>{S.rod[el.dataset.r]=el.value;atnaujinti()}});
+  document.querySelectorAll("[data-f]").forEach(el=>{el.value=S.fin[el.dataset.f]??0;el.oninput=()=>{S.fin[el.dataset.f]=el.value;atnaujinti()}});
+  document.querySelectorAll("[data-t]").forEach(el=>{if(el.tagName!=="TEXTAREA")return;el.value=S.txt[el.dataset.t]??"";el.oninput=()=>{S.txt[el.dataset.t]=el.value;atnaujinti()}});
+  const tb=document.querySelector("#veiklTbl tbody");
+  tb.innerHTML=PROJEKTAS.veiksmai.map(a=>{
+    const r=S.veiksmai[a.id],as=a.tipas==="asmval";
+    return `<tr data-id="${a.id}">
+      <td>${a.id}</td>
+      <td>${esc(a.pav)}<br><span style="color:var(--muted);font-size:12px">${a.kodas} · ${eur(a.ikainis)} € ${a.tipas==="asmval"?"/asm.val.":a.tipas==="men"?"/mėn.":a.tipas==="val"?"/val.":"fiks."}</span></td>
+      <td class="n">${num(a.tiksl)} ${a.vnt}</td>
+      <td><input type="number" step="any" min="0" data-k="pries" value="${r.pries}"></td>
+      <td><input type="number" step="any" min="0" data-k="per" value="${r.per}"></td>
+      <td>${as?`<input type="number" min="0" data-k="dal" value="${r.dal}">`:"—"}</td>
+      <td>${as?`<input type="number" step="0.25" min="0" data-k="val" value="${r.val}">`:"—"}</td>
+      <td class="n" data-o="max"></td>
+      <td><input type="number" step="0.01" min="0" data-k="dekl" placeholder="= maks." value="${r.dekl}"></td>
+      <td><input data-k="kom" value="${esc(r.kom)}" style="min-width:160px"></td>
+    </tr>`}).join("");
+  tb.querySelectorAll("input").forEach(el=>el.oninput=()=>{S.veiksmai[el.closest("tr").dataset.id][el.dataset.k]=el.value;atnaujinti()});
+  piestiKitas();
+}
+function piestiKitas(){
+  const w=document.getElementById("kitos");
+  w.innerHTML=(S.kitos||[]).map((k,i)=>`<div class="extra-row"><input placeholder="Aprašymas" value="${esc(k.pav)}" data-i="${i}" data-k="pav"><input type="number" step="0.01" placeholder="Suma, €" value="${k.suma}" data-i="${i}" data-k="suma"><button class="btn" onclick="S.kitos.splice(${i},1);piestiKitas();atnaujinti()">✕</button></div>`).join("");
+  w.querySelectorAll("input").forEach(el=>el.oninput=()=>{S.kitos[el.dataset.i][el.dataset.k]=el.value;atnaujinti()});
+}
+function pridetiKita(){(S.kitos=S.kitos||[]).push({pav:"",suma:0});piestiKitas()}
+
+/* ===== SUVESTINĖ ===== */
+function statusas(a,dalis,laikas,viso){
+  if(viso===0 && laikas>0.15) return ['b','Nepradėta'];
+  if(dalis>=1) return ['ok','Pasiekta'];
+  if(dalis+0.10<laikas) return ['w','Atsilieka'];
+  return ['ok','Pagal planą'];
+}
+function piestiSuvestine(K){
+  const pct=x=>Math.round(x*100)+" %";
+  document.getElementById("kpis").innerHTML=[
+    [pct(K.laikas),"praėjo projekto laiko (iki "+fmtD(S.meta.iki||new Date().toISOString().slice(0,10))+")"],
+    [num(K.rengViso)+" / "+num(K.rengTiksl),"užimtumo renginių įvykdyta ("+pct(K.rengViso/K.rengTiksl)+")"],
+    [num(K.pn)+" / 70","P.N.2.4723 BIVP veiklų dalyviai"],
+    [num(K.unik12)+" / 65","1.2 unikalūs užimtumo dalyviai"],
+    [eur(K.mp)+" €","šio mokėjimo prašymo suma"],
+    [pct(K.deklViso/(+S.fin.biudzetas||1)),"biudžeto deklaruota ("+eur(K.deklViso)+" €)"]
+  ].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+  let h=`<tr><th>Nr.</th><th>Veiksmas</th><th class="n">Siektina</th><th class="n">Pasiekta</th><th>Progresas</th><th class="n">Liko</th><th class="n">Reikia per mėn.</th><th>Būsena</th></tr>`;
+  K.eil.forEach(e=>{
+    const dalis=e.viso/e.a.tiksl,[c,t]=statusas(e.a,dalis,K.laikas,e.viso),liko=Math.max(0,e.a.tiksl-e.viso);
+    h+=`<tr><td>${e.a.id}</td><td>${esc(e.a.pav)}</td><td class="n">${num(e.a.tiksl)}</td><td class="n">${num(e.viso)}</td>
+    <td><div class="bar"><i style="width:${Math.min(100,dalis*100)}%"></i><em style="left:${K.laikas*100}%"></em></div><span style="font-size:11.5px;color:var(--muted)">${pct(dalis)}</span></td>
+    <td class="n">${num(liko)}</td><td class="n">${K.likoMen>0&&e.a.id!=="1.1.1"?num(Math.ceil(liko/K.likoMen*10)/10):"—"}</td><td><span class="st ${c}">${t}</span></td></tr>`;
+  });
+  document.getElementById("progTbl").innerHTML=h;
+  const r=[];
+  K.eil.filter(e=>e.viso===0&&e.a.tipas==="asmval").forEach(e=>r.push(`<b>${e.a.id} ${esc(e.a.pav)}</b> dar nepradėta – reikės ${num(e.a.tiksl)} renginių per likusius ~${Math.round(K.likoMen)} mėn. Suplanuokite pradžią ir lektorių.`));
+  K.eil.filter(e=>e.viso>0&&e.viso/e.a.tiksl+0.10<K.laikas).forEach(e=>r.push(`<b>${e.a.id} ${esc(e.a.pav)}</b> atsilieka: ${num(e.viso)} iš ${num(e.a.tiksl)} (${pct(e.viso/e.a.tiksl)}), praėjo ${pct(K.laikas)} laiko.`));
+  K.eil.filter(e=>e.max-e.dekl>0.005).forEach(e=>r.push(`${e.a.kodas}: deklaruojama ${eur(e.dekl)} € iš galimų ${eur(e.max)} € pagal sąrašus (skirtumas ${eur(e.max-e.dekl)} €). Komentare nurodykite priežastį.`));
+  K.eil.filter(e=>e.a.tipas==="asmval"&&+e.r.per>0&&!(+e.r.dal>0)).forEach(e=>r.push(`${e.a.kodas}: nurodyti renginiai, bet neįvesti dalyvavimai – suma bus 0 €.`));
+  if(K.pn<70) r.push(`P.N.2.4723 rodikliui iki 70 trūksta ${70-K.pn} dalyvių.`);
+  if(K.unik12<65) r.push(`1.2 poveiklei iki 65 unikalių dalyvių trūksta ${65-K.unik12}.`);
+  if(K.deklViso>(+S.fin.biudzetas||0)) r.push(`<b>Deklaruota daugiau nei projekto biudžetas!</b>`);
+  if(!S.meta.iki) r.push("Neįvesta ataskaitinio laikotarpio pabaiga – laiko progresas skaičiuojamas iki šiandien.");
+  document.getElementById("rizikos").innerHTML=(r.length?r:["Esminių rizikų nenustatyta."]).map(x=>`<li style="margin-bottom:4px">${x}</li>`).join("");
+}
+
+/* ===== ATASKAITA ===== */
+function autoKomentaras(e){
+  const a=e.a,r=e.r,per=+r.per||0;
+  if(a.tipas==="asmval") return per?`Per ataskaitinį laikotarpį suorganizuota ${num(per)} užsiėm. (${num(r.dal)} dalyvavimų, po ${num(r.val)} val.), viso nuo projekto pradžios – ${num(e.viso)}.`:(e.viso?`Per ataskaitinį laikotarpį veiklų nevykdyta, viso nuo pradžios – ${num(e.viso)}.`:`Veiklą planuojama pradėti iki ${PROJEKTAS.pabaiga}.`);
+  if(a.tipas==="men") return `Per ataskaitinį laikotarpį konsultantas dirbo ${num(per)} mėn., viso nuo pradžios – ${num(e.viso)} mėn.`;
+  if(a.tipas==="val") return `Per ataskaitinį laikotarpį dirbta ${num(per)} val., nuo projekto pradžios – ${num(e.viso)} val.`;
+  return e.viso>=a.tiksl?`Įvykdyta, IFS-001 – ${eur(a.ikainis)} €.`:"Vykdoma.";
+}
+function mpKomentaras(e){
+  const a=e.a,r=e.r;
+  if(a.tipas==="asmval") return `Suorganizuota ${num(r.per)} užsiėm., ${num(r.dal)} dalyvavimų × ${num(r.val)} val. × ${eur(a.ikainis)} €`;
+  if(a.tipas==="men") return `${esc(a.pav)} – ${num(r.per)} mėn. × ${eur(a.ikainis)} €`;
+  if(a.tipas==="val") return `Veiklų koordinatoriaus darbo užmokestis – ${num(r.per)} val. × ${eur(a.ikainis)} €`;
+  return `Remonto darbų ir medžiagų individuali fiksuota suma`;
+}
+function piestiAtaskaita(K){
+  const m=S.meta,P=PROJEKTAS,flag=document.getElementById("flag").outerHTML.replace('id="flag"','');
+  let h=`<div class="eu">${flag}<div><b>Bendrai finansuoja<br>Europos Sąjunga</b></div></div>
+  <p class="center" style="font-size:10pt">Projekto kodas ${P.kodas}</p>
+  <h1>VEIKLOS ATASKAITOS DUOMENŲ ATASKAITA</h1>
+  <p class="center">„${esc(P.pavadinimas)}“</p>
+  <h2>Bendra informacija</h2>
+  <table><tr><th style="width:45%">Veiklos ataskaitos numeris</th><td>${esc(m.vaNr)}</td></tr>
+  <tr><th>Veiklos ataskaitos tipas</th><td>${esc(m.tipas)}</td></tr>
+  <tr><th>Mokėjimo prašymo tipas</th><td>${esc(m.mpTipas)}</td></tr>
+  <tr><th>Ataskaitinio laikotarpio pradžia</th><td>${fmtD(m.nuo)}</td></tr>
+  <tr><th>Ataskaitinio laikotarpio pabaiga</th><td>${fmtD(m.iki)}</td></tr>
+  <tr><th>Projekto vykdytojas</th><td>${esc(P.vykdytojas)}, kodas ${P.vykdytojoKodas}</td></tr>
+  <tr><th>Administruojančioji institucija</th><td>${esc(P.institucija)}</td></tr></table>
+
+  <h2>Projekto veiklos</h2>
+  <table><tr><th>Nr.</th><th>Veiklos pavadinimas</th><th>Pažangos priemonės poveiklės Nr.</th><th>Veiklos pradžia</th><th>Veiklos pabaiga</th><th>Regionas</th></tr>
+  <tr><td>1.</td><td>${esc(P.veikla)}</td><td>${P.poveikle}</td><td>2025-09</td><td>2028-09</td><td>${P.regionas}</td></tr></table>
+  <table><tr><th>Nr.</th><th>Poveiklės / veiksmo pavadinimas</th><th>Mat. vnt.</th><th>Siektina reikšmė</th><th>Pasiekta reikšmė</th><th>Aktuali pradžia</th><th>Komentaras</th></tr>`;
+  const po1=K.eil.find(e=>e.a.id==="1.1.1");
+  h+=`<tr><td><b>1.1</b></td><td><b>${P.poveikles[0].pav}</b></td><td>m²</td><td>153,19</td><td>${po1.viso>=1?"153,19":"0,00"}</td><td>2025-09-17</td><td>${po1.viso>=1?"Suremontuota 153,19 m² patalpų Vytauto g. 83, Vilkaviškis; veikia humanitarinis ir informacinis-konsultacinis punktai.":"Vykdoma."}</td></tr>`;
+  K.eil.forEach(e=>{
+    if(e.a.id==="1.2.1") h+=`<tr><td><b>1.2</b></td><td><b>${P.poveikles[1].pav}</b></td><td>žmonės</td><td>65,00</td><td>${num(K.unik12)}</td><td>2025-12-01</td><td>Nuo projekto pradžios suorganizuota ${num(K.rengViso)} užimtumo renginių iš ${num(K.rengTiksl)}; per laikotarpį – ${num(K.rengPer)} renginiai, ${num(K.dalPer)} dalyvavimų; unikalių tikslinių grupių dalyvių – ${num(K.unik12)}.</td></tr>`;
+    h+=`<tr><td>${e.a.id}</td><td>${esc(e.a.pav)}</td><td>${e.a.vnt}</td><td>${eur(e.a.tiksl)}</td><td>${eur(e.viso)}</td><td>${e.viso>0?(e.a.pr||"2025-12-01"):"—"}</td><td>${esc(autoKomentaras(e))}${e.r.kom?" "+esc(e.r.kom):""}</td></tr>`;
+  });
+  h+=`</table>`;
+  if(S.txt.rezultatai) h+=`<h3>Pasiekti rezultatai per ataskaitinį laikotarpį</h3><p>${esc(S.txt.rezultatai).replace(/\n/g,"<br>")}</p>`;
+  if(S.txt.problemos) h+=`<h3>Problemos ir nukrypimai nuo plano</h3><p>${esc(S.txt.problemos).replace(/\n/g,"<br>")}</p>`;
+
+  h+=`<h2>Stebėsenos rodikliai</h2><p><b>Produkto stebėsenos rodikliai</b></p>
+  <table><tr><th>Nr.</th><th>Poveiklės Nr.</th><th>Kodas</th><th>Rodiklio pavadinimas</th><th>Mat. vnt.</th><th>Siektina</th><th>Pasiekta</th><th>Komentaras</th></tr>`;
+  P.rodikliai.forEach((r,i)=>{const v=r.lauk==="pn"?K.pn:(+S.rod.ps||0);
+    h+=`<tr><td>${i+1}</td><td>${P.poveikle}</td><td>${r.kodas}</td><td>${r.pav}</td><td>skaičius</td><td>${eur(r.tiksl)}</td><td>${eur(v)}</td><td>${r.lauk==="pn"?"iki "+fmtD(m.iki):(v>=1?"Projektas įgyvendintas":"Pasiekiama projekto pabaigoje")}</td></tr>`});
+  h+=`</table>`;
+
+  if(m.mpTipas!=="Be mokėjimo prašymo"){
+    h+=`<h2>Mokėjimo prašymas</h2><table><tr><th style="width:55%">Iš viso prašoma suma, eurais</th><td><b>${eur(K.mp)}</b></td></tr>
+    <tr><th>Prašomų įskaityti avanso lėšų suma, eurais</th><td>${eur(S.fin.avansas)}</td></tr></table>
+    <p><b>Prašomų pripažinti tinkamomis finansuoti išlaidų sąrašas</b></p>
+    <table><tr><th>Eil. Nr.</th><th>Išlaidas patyrė</th><th>SAI kodas</th><th>SAI išlaidų objektas</th><th>Prašoma suma, Eur</th><th>PVM, Eur</th><th>Komentaras</th></tr>`;
+    let i=0;
+    K.eil.filter(e=>e.dekl>0).forEach(e=>{i++;
+      h+=`<tr><td>1.${i}</td><td>${esc(P.vykdytojas)}</td><td>${e.a.kodas}</td><td>${esc(e.a.pav)} už laikotarpį nuo ${fmtD(m.nuo)} iki ${fmtD(m.iki)}</td><td style="text-align:right">${eur(e.dekl)}</td><td style="text-align:right">0,00</td><td>${mpKomentaras(e)}${e.dekl<e.max-0.005?` (deklaruojama mažiau nei maks. ${eur(e.max)} €)`:""}${e.r.kom?". "+esc(e.r.kom):""}</td></tr>`});
+    (S.kitos||[]).filter(k=>+k.suma).forEach(k=>{i++;h+=`<tr><td>1.${i}</td><td>${esc(P.vykdytojas)}</td><td></td><td>${esc(k.pav)}</td><td style="text-align:right">${eur(k.suma)}</td><td style="text-align:right">0,00</td><td></td></tr>`});
+    h+=`<tr><th colspan="4">Iš viso</th><th style="text-align:right">${eur(K.mp)}</th><th style="text-align:right">0,00</th><th></th></tr></table>`;
+  }
+
+  h+=`<h2>Projekto finansavimas</h2><table>
+  <tr><th style="width:55%">Projekto tinkamos finansuoti išlaidos</th><td>${eur(S.fin.biudzetas)} € (ES ${eur(P.finansavimas.es)} €, VB ${eur(P.finansavimas.vb)} €)</td></tr>
+  <tr><th>Anksčiau deklaruota</th><td>${eur(S.fin.anksciau)} €</td></tr>
+  <tr><th>Deklaruojama šiuo mokėjimo prašymu</th><td>${eur(K.mp)} €</td></tr>
+  <tr><th>Iš viso deklaruota</th><td>${eur(K.deklViso)} € (${Math.round(K.deklViso/(+S.fin.biudzetas||1)*1000)/10} %)</td></tr>
+  <tr><th>Likutis</th><td>${eur((+S.fin.biudzetas||0)-K.deklViso)} €</td></tr></table>
+
+  <h2>Horizontalieji principai</h2>
+  <p class="chk">☒ Projekto įgyvendinimo metu nepažeidžiami HP ir atsižvelgiama į JT neįgaliųjų teisių konvencijos nuostatas</p>
+  <p class="chk">☒ Projekto įgyvendinimo metu nepažeidžiami Chartijos nuostatų laikymosi reikalavimai</p>
+  <p class="chk">☒ Projektu tiesiogiai prisidedama prie HP įgyvendinimo</p>
+  <table><tr><th style="width:30%">Principas</th><th>Aprašymas</th></tr>
+  <tr><td>Darnus vystymasis, įskaitant reikšmingos žalos nedarymo principą</td><td>${esc(S.txt.hpDarnus)}</td></tr>
+  <tr><td>Lygios galimybės ir nediskriminavimas</td><td>${esc(S.txt.hpLygios)}</td></tr>
+  <tr><td>Inovatyvumas (kūrybingumas)</td><td>${esc(S.txt.hpInov)}</td></tr></table>
+
+  <h2>Matomumas ir informavimas</h2><p>${esc(S.txt.matomumas).replace(/\n/g,"<br>")}</p>
+
+  <table class="sig" style="margin-top:30px"><tr><td>${esc(m.pareigos)}</td><td>______________________</td><td>${esc(m.rengejas)}</td></tr>
+  <tr><td colspan="3">Data: ${fmtD(m.data)}</td></tr></table>`;
+  document.getElementById("doc").innerHTML=h;
+}
+
+/* ===== PAGRINDINIS ===== */
+function atnaujinti(){
+  const K=skaiciuoti();
+  document.querySelectorAll("#veiklTbl tbody tr").forEach(tr=>{const e=K.eil.find(x=>x.a.id===tr.dataset.id);tr.querySelector('[data-o="max"]').textContent=eur(e.max)});
+  document.getElementById("busenaInfo").innerHTML=`Rengiama <b>${esc(S.meta.vaNr)}</b> už ${fmtD(S.meta.nuo)} – ${fmtD(S.meta.iki)}. Šio MP suma: <b>${eur(K.mp)} €</b>${K.mpMax-K.mp>0.005?` (maks. pagal sąrašus ${eur(K.mpMax)} €)`:""}. Ankstesnės ataskaitos: ${(S.istorija||[]).map(x=>esc(x.vaNr)).join(", ")||"—"}.`;
+  piestiSuvestine(K); piestiAtaskaita(K); saugoti();
+}
+function eiti(t){document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id===t));window.scrollTo(0,0)}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>eiti(b.dataset.t));
+
+function naujasLaikotarpis(){
+  if(!S.meta.iki){alert("Pirma įveskite dabartinio laikotarpio pabaigos datą.");return}
+  if(!confirm(`Užbaigti ${S.meta.vaNr} ir pradėti naują laikotarpį? Rekomenduojame prieš tai atsisiųsti JSON (4 skiltis).`))return;
+  const K=skaiciuoti();
+  (S.istorija=S.istorija||[]).push({vaNr:S.meta.vaNr,nuo:S.meta.nuo,iki:S.meta.iki,suma:Math.round(K.mp*100)/100});
+  PROJEKTAS.veiksmai.forEach(a=>{const r=S.veiksmai[a.id];r.pries=sukaupta(a,r);r.per=0;r.dal=0;r.dekl="";r.kom="";});
+  S.rod.unik12_pries=K.unik12;S.rod.unik12_per=0;S.rod.pn_pries=K.pn;S.rod.pn_per=0;S.rod.konsult=0;S.rod.perdavimai=0;
+  S.fin.anksciau=Math.round(K.deklViso*100)/100;S.fin.avansas=0;S.kitos=[];
+  const nx=new Date(Date.parse(S.meta.iki+"T00:00:00Z")+864e5).toISOString().slice(0,10);
+  const n=(S.meta.vaNr.match(/(\d+)\s*$/)||[])[1];
+  S.meta.vaNr=n?S.meta.vaNr.replace(/\d+\s*$/,String(+n+1).padStart(n.length,"0")):S.meta.vaNr+"-naujas";
+  S.meta.nuo=nx;S.meta.iki="";S.meta.data="";S.txt.rezultatai="";S.txt.problemos="";
+  piestiForma();atnaujinti();eiti("pildymas");
+}
+function atsisiusti(vardas,turinys,tipas){const b=new Blob([turinys],{type:tipas});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=vardas;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function atsisiustiJson(){atsisiusti(`${S.meta.vaNr}_busena.json`,JSON.stringify(S,null,2),"application/json")}
+function ikeltiJson(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const x=JSON.parse(t);if(!x.veiksmai)throw 0;S=x;piestiForma();atnaujinti();info("Įkelta: "+f.name)}catch(e){alert("Netinkamas JSON failas")}});inp.value=""}
+async function ikeltiIsSaugyklos(){
+  try{const r=await fetch("duomenys/ataskaitos/busena.json",{cache:"no-store"});if(!r.ok)throw 0;S=await r.json();piestiForma();atnaujinti();info("Įkelta iš saugyklos: duomenys/ataskaitos/busena.json")}
+  catch(e){info("Nepavyko įkelti iš saugyklos (veikia tik atidarius per GitHub Pages). Naudokite „Įkelti JSON failą“.")}
+}
+function ikeltiPavyzdi(){S=pavyzdysVA006();piestiForma();atnaujinti();eiti("ataskaita")}
+function atstatyti(){S=pradineBusena();piestiForma();atnaujinti();info("Atstatyta būsena po VA-006.")}
+function info(t){document.getElementById("dInfo").textContent=t}
+function spausdinti(id){document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("print",s.id===id));window.print()}
+function atsisiustiWord(){
+  const css=`body{font-family:'Times New Roman';font-size:12pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #444;padding:4px;font-size:10pt;vertical-align:top}th{background:#eef0f4}h1{font-size:15pt;text-align:center}h2{font-size:12.5pt;border-bottom:1px solid #000}.center{text-align:center}.sig td{border:0}.flag{display:none}`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>${css}</style></head><body>${document.getElementById("doc").innerHTML}</body></html>`;
+  atsisiusti(`${S.meta.vaNr}_veiklos_ataskaita.doc`,"\ufeff"+html,"application/msword");
+}
+function kopijuoti(){const t=document.getElementById("doc").innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert("Ataskaitos tekstas nukopijuotas."),()=>alert("Nepavyko nukopijuoti – pažymėkite tekstą rankiniu būdu."))}
+
+/* ES vėliavos žvaigždutės */
+(function(){const f=document.getElementById("flag");let s="";for(let i=0;i<12;i++){const a=i/12*2*Math.PI;s+=`<i style="left:${27+11*Math.sin(a)-2.5}px;top:${18-11*Math.cos(a)-2.5}px"></i>`}f.innerHTML=s})();
+/* Sutarties duomenų lentelė */
+document.getElementById("sutartis").innerHTML=`<table><tr><th>Nr.</th><th>Veiksmas</th><th>Kodas</th><th class="n">Įkainis, €</th><th class="n">Siektina</th></tr>${PROJEKTAS.veiksmai.map(a=>`<tr><td>${a.id}</td><td>${esc(a.pav)}</td><td>${a.kodas}</td><td class="n">${eur(a.ikainis)}</td><td class="n">${num(a.tiksl)} ${a.vnt}</td></tr>`).join("")}</table><p class="hint" style="margin-top:8px">Finansavimas: ${eur(PROJEKTAS.finansavimas.viso)} € (ES ${eur(PROJEKTAS.finansavimas.es)} €, valstybės biudžetas ${eur(PROJEKTAS.finansavimas.vb)} €). Veiklų laikotarpis iki ${PROJEKTAS.pabaiga}. Rodikliai: P.S.2.1513 – 1; P.N.2.4723 – 70.</p>`;
+
+piestiForma(); atnaujinti();
+</script>
+</body>
+</html>

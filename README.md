@@ -3,12 +3,32 @@
 **„Užimtumo galimybės ir pagalba socialiai pažeidžiamiems asmenims Vilkaviškio mieste“**
 Vilkaviškio miesto VVG 2023–2029 m. vietos plėtros strategija. Vykdytojas – Vilkaviškio rajono kaimo bendruomenių sąjunga (VRKBS).
 
-Saugykloje – 3-iojo mokėjimo prašymo (laikotarpis 2026-01-01 – 2026-05-31) dalyvavimo ir IFĮ pažymų duomenys.
+## 🖥️ Ataskaitų rengimo puslapis
+
+**https://linalinutis.github.io/miesto_vvg/** (`index.html`)
+
+Puslapyje užpildote laikotarpio duomenis ir gaunate:
+1. **Įgyvendinimo suvestinę** – kiek pasiekta iš sutarties siektinų reikšmių, palyginti su praėjusiu laiku, kas atsilieka, kiek renginių reikia per mėnesį.
+2. **Veiklos ataskaitą (CPVA VA formos struktūra)** – bendra informacija, poveiklės ir veiksmai, stebėsenos rodikliai, mokėjimo prašymas (sumos skaičiuojamos pagal IFĮ įkainius), horizontalieji principai, matomumas. Spausdinama į PDF arba atsisiunčiama kaip Word.
+
+### Tęstinis naudojimas kiekvienam laikotarpiui
+1. Atidarykite puslapį → *4. Duomenų išsaugojimas* → **Įkelti paskutinę būseną iš saugyklos**.
+2. Užpildykite *1. Duomenų pildymas* (tik šio laikotarpio skaičius).
+3. Sugeneruokite ataskaitą, patikrinkite suvestinę.
+4. Atsisiųskite JSON ir įkelkite į `duomenys/ataskaitos/` (pervadinkite į `busena.json`, seną palikite kaip `VA-00X_busena.json`).
+5. Kitam laikotarpiui spauskite **Naujas ataskaitinis laikotarpis** – sukaupti skaičiai persikelia automatiškai.
+
+Fiksuoti sutarties duomenys (įkainiai, siektinos reikšmės, biudžetas) – `index.html` pradžioje, objekte `PROJEKTAS`. Keisti tik po sutarties pakeitimo.
+
+> ⚠️ `anksčiau deklaruota` suma (39 851,24 € = IFS-001 18 956,43 € + VA-006 20 894,81 €) – prielaida, patikslinkite pagal DMS.
 
 ## Struktūra
 
 | Kelias | Turinys |
 |---|---|
+| `index.html` | Ataskaitų rengimo puslapis |
+| `duomenys/ataskaitos/busena.json` | Dabartinė būsena (po VA-006, pradinis taškas VA-007) |
+| `duomenys/ataskaitos/VA-006_busena.json` | VA-006 duomenys (pavyzdys, suma 20 894,81 €) |
 | `dokumentai/dalyviu-suvestine-2026-01-05.md` | Dalyvių suvestinė pagal veiklas (skenai 2026-10-05) – **naujausia, autoritetinga** |
 | `dokumentai/pazymu-sarasu-sutikrinimas-2026-01-05.md` | IFĮ pažymų ir dalyvių sąrašų sutikrinimas (atnaujinta 2026-10-08) |
 | `dokumentai/faktinio-dalyvavimo-suvestine.md` | Ankstesnė suvestinė (2026-09-30) + IFĮ kodų lentelė iš sutarties 13.4.3 p. |
